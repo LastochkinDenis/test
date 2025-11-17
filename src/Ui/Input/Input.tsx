@@ -1,43 +1,24 @@
-import React, { useEffect, useRef, useState } from "react";
+import './Input.scss';
 
-import { FaEye } from "react-icons/fa";
-import { FaEyeSlash } from "react-icons/fa";
+import React from "react";
 
 interface IProps extends React.InputHTMLAttributes<HTMLInputElement> {
     span?: string
     error?: string
-    childens?: React.ReactNode | React.ReactNode[]
+    children?: React.ReactNode | React.ReactNode[]
+    type: 'tel' | 'number' | 'text' | 'date' | 'email' | 'datetime' | 'datetime-local' | 'time'
 }
 
-export default function Input(props: IProps): React.JSX.Element {
-    const [showPassword, setShowPassword] = useState<boolean>(false);
-    const refInput = useRef<HTMLInputElement>(null);
-    const [typeInput, setTypeInput] = useState<string>(props.type ?? '');
-
-    useEffect(() => {
-        console.log(typeInput, showPassword);
-    }, [showPassword, typeInput])
-
+export default function Input({span, error, type, children, ...inputAttribute}: IProps): React.JSX.Element {
     return <div className="input-wrapper">
-        {props.span && <span className="input-span">{props.span}</span>}
-        <div className={`input-holder ${props.error ? "error" : ""}`}>
+        {span && <span className="input-span p1">{span}</span>}
+        <div className={`input-holder ${error ? "error" : ""}`}>
             <input className="input"
-                ref={refInput}
-                type={typeInput}
-                { ...props }
+                {...inputAttribute}
+                type={type}
             />
-            {
-                props.type == 'password' &&
-                <button className="input__btn-password" onClick={() => {
-                    setTypeInput(prev => {return prev == 'text' ? 'password' : 'text'});
-                    setShowPassword(prev => !prev)
-                }}>
-                    { showPassword && <FaEye /> }
-                    { !showPassword && <FaEyeSlash /> }
-                </button>
-            }
         </div>
-        { props.error && <div className="input-error-message">{props.error}</div> }
-        { props.childens }
+        { error && <div className="input-error-message">{error}</div> }
+        { children }
     </div>
 }

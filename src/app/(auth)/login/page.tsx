@@ -8,6 +8,6 @@ export default function Page() {
 
     return <div className="page-center">
         <Logo showText={true} />
-        <Input type="password" />
+        <Input type="email" span="Email" placeholder="Ввидете ваш email" />
     </div>
 }

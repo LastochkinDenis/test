@@ -1,0 +1,42 @@
+.input-span {
+    color: var(--text-color-primary);
+    margin-bottom: 6px;
+}
+
+@mixin InputStyle($border, $background, $hoverBorder, $hoverShadow) {
+    .input {
+        border: 1px solid $border;
+        background-color: $background;
+
+        &:focus {
+            border-color: $hoverBorder;
+            box-shadow: $hoverShadow;
+            outline: none;
+        }
+    }
+}
+
+.input-holder {
+    position: relative;
+
+    @include InputStyle(var(--border-primary), var(--bg-primary), rgba(37, 99, 235, 0.6), 0 0 0 3px rgba(37, 99, 235, 0.15));
+
+    .input {
+        padding: 12px 14px;
+        border-radius: 12px;
+        color: var(--text-color-primary);
+    
+        &.password {
+            padding-right: 46px;
+        }
+    
+        &:focus {
+            outline: none;
+        }
+    }
+
+}
+
+.input-holder.error {
+    @include InputStyle(var(--error), var(--bg-primary), rgba(37, 99, 235, 0.6), 0 0 0 3px rgba(37, 99, 235, 0.15));
+}
