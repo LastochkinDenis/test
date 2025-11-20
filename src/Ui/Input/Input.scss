@@ -1,6 +1,7 @@
 .input-span {
     color: var(--text-color-primary);
     margin-bottom: 6px;
+    display: block;
 }
 
 @mixin InputStyle($border, $background, $hoverBorder, $hoverShadow) {

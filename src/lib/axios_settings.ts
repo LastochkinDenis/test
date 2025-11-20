@@ -1,9 +1,11 @@
 import axios from "axios";
 
-axios.defaults.baseURL = 'http://192.168.1.153:8009/'
+export const instance = axios.create();
 
+instance.defaults.baseURL = 'http://192.168.1.153:8009/';
+// instance.defaults.withCredentials = true;
 
-axios.interceptors.response.use(resp => {
+instance.interceptors.response.use(resp => {
     console.log(resp);
     return resp;
     }, async (error) => {

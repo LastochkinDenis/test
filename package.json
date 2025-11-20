@@ -9,6 +9,9 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@ant-design/nextjs-registry": "^1.2.0",
+    "@ant-design/v5-patch-for-react-19": "^1.0.3",
+    "antd": "^5.29.1",
     "axios": "^1.13.2",
     "mobx-react": "^9.2.1",
     "next": "16.0.3",
@@ -16,7 +19,8 @@
     "react-dom": "19.2.0",
     "react-icons": "^5.5.0",
     "sass": "^1.94.0",
-    "scss": "^0.2.4"
+    "scss": "^0.2.4",
+    "universal-cookie": "^8.0.1"
   },
   "devDependencies": {
     "@types/node": "^20",
